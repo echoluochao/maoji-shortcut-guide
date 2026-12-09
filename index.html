@@ -203,6 +203,37 @@ dialog::backdrop { background: #1d231bcc; }
 }
 @media print { .step-nav:not([hidden]) { display: none; } }
 
+
+.try-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 250px);
+  gap: 24px;
+  align-items: start;
+  margin-top: 20px;
+}
+.try-content ol { margin-block: 0; }
+.try-demo {
+  width: 100%;
+  max-width: 250px;
+  margin-inline: auto;
+}
+.try-demo video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 592 / 1280;
+  background: var(--ink);
+  border-radius: 16px;
+}
+.try-demo figcaption {
+  color: var(--muted);
+  line-height: 1.55;
+  font-size: .875rem;
+  margin-top: 8px;
+}
+@media (max-width: 620px) {
+  .try-content { grid-template-columns: 1fr; gap: 16px; }
+}
 </style>
 </head>
 <body id="top">
@@ -504,11 +535,21 @@ dialog::backdrop { background: #1d231bcc; }
           <p class="eyebrow">设置完成后</p>
           <h2>试一次，并查看识别结果</h2>
         </header>
-        <ol>
-          <li>打开一笔支付成功页或账单详情页，停在该页面并保持亮屏。</li>
-          <li>连续轻点 iPhone 背面两下或三下，次数和你刚才绑定的手势一致。快捷指令会截取当前画面并交给猫记识别。</li>
-          <li>打开猫记，进入 <strong>我的 → 接收与处理记录</strong>，查看这次识别结果。</li>
-        </ol>
+        <div class="try-content">
+          <ol>
+            <li>打开一笔支付成功页或账单详情页，停在该页面并保持亮屏。</li>
+            <li>连续轻点 iPhone 背面两下或三下，次数和你刚才绑定的手势一致。快捷指令会截取当前画面并交给猫记识别。</li>
+            <li>打开猫记，进入 <strong>我的 → 接收与处理记录</strong>，查看这次识别结果。</li>
+          </ol>
+          <figure class="try-demo">
+            <video controls playsinline preload="none" width="592" height="1280"
+                   poster="media/shortcut-demo.webp" aria-label="轻点背面触发截屏识别的效果演示">
+              <source src="media/shortcut-demo.mp4" type="video/mp4">
+              <a href="media/shortcut-demo.mp4">打开效果视频</a>
+            </video>
+            <figcaption>实拍演示从轻点背面到出现「入账成功」提示。账单信息已遮挡。</figcaption>
+          </figure>
+        </div>
       </section>
     </main>
   </div>
